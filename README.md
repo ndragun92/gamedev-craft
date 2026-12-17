@@ -1,6 +1,8 @@
 # GameDev Craft
 
-**18 Agent Skills for Codex and Claude Code, drawn from 60 lessons learned building two browser games.**
+[Website](https://ndragun92.github.io/gamedev-craft/) · [Interactive installer guide](https://ndragun92.github.io/gamedev-craft/#install) · [Game director workflow](docs/game-director.md)
+
+**19 Agent Skills for Codex and Claude Code, plus 60 lessons learned building two browser games.**
 
 Use them to scope a first playable demo, diagnose a problem in a running game or review a change before release. Each skill is a standalone Markdown file. You can also use the [60 review questions](docs/lessons.md) without an agent.
 
@@ -13,7 +15,7 @@ Use them to scope a first playable demo, diagnose a problem in a running game or
 
 ## Start with a game audit
 
-Install [gamedev-craft-audit](skills/gamedev-craft-audit/SKILL.md) if you want to know what to work on next. The audit works independently of the 17 specialist skills.
+Install [gamedev-craft-audit](skills/gamedev-craft-audit/SKILL.md) if you want to know what to work on next. The audit works independently of the director and 17 specialist skills.
 
 **Codex**
 
@@ -33,6 +35,12 @@ you tested from what you inferred. Leave the project unchanged.
 ```
 
 The audit follows a player's journey through the build, ranks blockers and improvements, and ends with a concrete next task. It can also review a design, code or footage when the game cannot run. See a [sample report](docs/example-audit.md) for the evidence and level of detail to expect.
+
+## Direct a team
+
+Use [gamedev-craft-director](skills/gamedev-craft-director/SKILL.md) to coordinate a playable milestone. If you have both clients, try Claude Opus at high effort or Fable at medium or high as director. Use Codex with GPT-6.3 Astra or a newer Astra at high effort for visual work, including Blender, image generation and in-game review. The director assigns nonvisual tasks to Opus or Fable specialists, checks the combined build and decides what comes next.
+
+[Follow the guide](docs/game-director.md) for copyable briefs and a worked example. Separate clients can exchange briefs manually. A single agent can do the passes in sequence.
 
 ## Try a prompt
 
@@ -86,7 +94,7 @@ To update, compare your installed copy with the new file and preserve any local 
 
 ## Skill catalog
 
-For a whole-game review, use [gamedev-craft-audit](skills/gamedev-craft-audit/SKILL.md). For a specific issue, pick a specialist below.
+For a whole-game review, use [gamedev-craft-audit](skills/gamedev-craft-audit/SKILL.md). To coordinate a milestone, use [Game Director](docs/game-director.md). For a specific issue, pick a specialist below.
 
 ### Start and finish a session
 

@@ -47,7 +47,9 @@ class Collection(unittest.TestCase):
         rows = re.findall(r"^\| (\d+) \| .*?\.\./skills/([^/]+)/SKILL.md\) \|$",
                           read(ROOT / "docs/lessons.md"), re.MULTILINE)
         self.assertEqual([int(n) for n, _ in rows], list(range(1, 61)))
-        self.assertEqual({name for _, name in rows}, set(NAMES) - {"gamedev-craft-audit"})
+        self.assertEqual({name for _, name in rows}, set(NAMES) - {
+            "gamedev-craft-audit", "gamedev-craft-director",
+        })
 
     def test_local_links_and_images(self):
         for doc in ROOT.rglob("*.md"):
