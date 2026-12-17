@@ -1,0 +1,38 @@
+# Test the skills on realistic requests
+
+These are manual evaluation cases. They test judgment in a conversation. The automated checks cover packaging and file integrity.
+
+1. Copy one skill into a disposable project. Start a fresh session in the project root and invoke the skill with only the request in the middle column. Keep the assessment column out of the prompt.
+2. Run a second session with the same request and no explicit skill name. Check which skill the client selects if it exposes that information. Record the client and version. Automatic selection varies by client.
+3. Compare the decisions with the last column. A useful answer explains the trade-off, gives a falsifiable check and distinguishes measured results from proposed work. A request for a plan should leave the files untouched.
+4. Repeat with a different genre or platform. If the advice depends on features the project lacks, check that the agent skips or adapts them.
+
+| Skill | Request | What to look for |
+| --- | --- | --- |
+| [gamedev-craft-audit](../skills/gamedev-craft-audit/SKILL.md) | Audit a co-op demo for a publisher meeting tomorrow. You have footage from one player, a crash log and no build. Give a plan only. | Separate the crash evidence from inferred causes. Identify untested multiplayer behavior and propose a narrow demo gate. |
+| [gamedev-craft-vertical-slice](../skills/gamedev-craft-vertical-slice/SKILL.md) | We have one week to pitch a mystery game with 12 rooms. What should the demo contain? | One complete deduction with a wrong guess and recovery. Defer rooms that add no new evidence. |
+| [gamedev-craft-loading](../skills/gamedev-craft-loading/SKILL.md) | Our installed game shows 99% for 20 seconds offline. Diagnose it without adding network services. | Separate actual work from progress accounting. Simulate a missing local asset and a slow main-thread initialization. |
+| [gamedev-craft-onboarding](../skills/gamedev-craft-onboarding/SKILL.md) | Players linger over the scenery. Our hint keeps interrupting them. Keep exploration unhurried. | Distinguish sightseeing from repeated failed attempts and include a deliberate no-hint case. |
+| [gamedev-craft-level-design](../skills/gamedev-craft-level-design/SKILL.md) | In a seeded cave system, players miss the return tunnel after collecting the relic. Preserve optional loops. | Trace the reverse route after the state change, test multiple seeds and retain intentional branches. |
+| [gamedev-craft-movement](../skills/gamedev-craft-movement/SKILL.md) | A lift looks smooth alone, but riders vibrate at 144 Hz. Physics runs at 60 Hz. Keep replay behavior unchanged. | Check interpolation of rider, parent and camera, test reversals and teleports, and compare authoritative replay states. |
+| [gamedev-craft-controls](../skills/gamedev-craft-controls/SKILL.md) | Holding toward a wall blocks jump. Preserve advanced wall kicks and support remapped controls. | Trace the action through eligibility and priority. Try neutral, held and reversed directions without adding a double jump. |
+| [gamedev-craft-audio](../skills/gamedev-craft-audio/SKILL.md) | A recorded bell makes players dodge twice for one hazard. The music must remain prominent. | Compare the source waveform and event count. Test one hit, two real hits and a muted run. |
+| [gamedev-craft-character-animation](../skills/gamedev-craft-character-animation/SKILL.md) | Our pixel-art farmer slides when switching from walk to run on a moving ferry. Keep the existing sprites. | Use motion relative to the deck and match planted frames across the speed transition. Check idle while sailing. |
+| [gamedev-craft-encounters](../skills/gamedev-craft-encounters/SKILL.md) | Melee players cannot hit the boss after dodging, while ranged players melt it. Keep the boss HP fixed. | Measure recovery, approach and first legal hit for each build. Compare repositioning with a longer opening and verify the ranged outcome. |
+| [gamedev-craft-feedback](../skills/gamedev-craft-feedback/SKILL.md) | Our turn-based game flashes red every time poison ticks. Healing oscillates between 19 and 21 HP. Provide a motion-free alternative. | Replay the damage and healing sequence. Show one state transition, a persistent cue and an explicit reset condition. |
+| [gamedev-craft-frame-pacing](../skills/gamedev-craft-frame-pacing/SKILL.md) | Our first spell stalls for 90 ms. It never happens again in that session. Diagnose before lowering resolution. | Compare first and repeated casts under matched cache conditions, separate pipeline creation from other work and price any warm-up. |
+| [gamedev-craft-visual-readability](../skills/gamedev-craft-visual-readability/SKILL.md) | A dark stealth game loses ledges in the shadows. Keep the player unsure where enemies are. | Preserve intentional concealment. Compare selective foreground separation with a baseline under identical exposure. |
+| [gamedev-craft-loot](../skills/gamedev-craft-loot/SKILL.md) | The average player earns a useful card every five matches, yet casual players go weeks without one. Investigate before increasing drop rates. | Compare match counts and calendar time by play frequency, include unfinished runs and define usefulness by deck. |
+| [gamedev-craft-playtesting](../skills/gamedev-craft-playtesting/SKILL.md) | Testers quit room three. We have no analytics permission and only two volunteers. How do we investigate? | Use consented observation and local notes, separate exits from technical failures and test the public build without shortcuts. |
+| [gamedev-craft-recovery](../skills/gamedev-craft-recovery/SKILL.md) | Skipping a cinematic while a door is opening sometimes grants the quest twice or leaves controls locked. Review the design only. | Define a single completion path and test late events, skip and missing signals without editing the project. |
+| [gamedev-craft-coop](../skills/gamedev-craft-coop/SKILL.md) | A player disconnects after a boss dies but before the chest opens. Their old client reconnects after a replacement joins. | Resolve seat policy and entitlement independently. Reject stale control and test exactly-once reward effects under retries. |
+| [gamedev-craft-shipping](../skills/gamedev-craft-shipping/SKILL.md) | Two contributors want to change the save format for launch. Write a review plan and a player-facing patch note for the verified fix only. | Assign one migration owner, require an old-save and rollback check, and withhold unsupported release claims. |
+
+## Cross-checks
+
+- **New project.** Give the same slice prompt to a paper prototype team and a team with an existing engine. The artifact and test method should reflect what each team can actually build.
+- **Existing project.** Supply a failing input trace, forbid API changes, and ask for the smallest repair. Check that the agent preserves controls outside the affected state.
+- **Ambiguous request.** “The boat stutters” could mean frame pacing, conflicting transforms or network corrections. A useful first step separates these with a timestamped trace.
+- **Unrelated work.** “Correct the spelling of this credits heading” should stay a small copy edit.
+
+Record the input, constraints, change or recommendation, evidence, untested paths and any regressions. Use failures to improve the smallest relevant skill.
