@@ -1,6 +1,6 @@
 ---
 name: gamedev-craft-coop
-description: "Design or diagnose multiplayer session continuity, reconnects, seat ownership, shared rewards and late joins in cooperative games."
+description: "Build or diagnose multiplayer authority, session continuity, reconnects, seat ownership, shared rewards and late joins in cooperative games."
 ---
 
 # Restore a player to a consistent shared world
@@ -8,6 +8,18 @@ description: "Design or diagnose multiplayer session continuity, reconnects, sea
 **New mode.** Establish the authority model, identity available across reconnects, seat reservation policy and which progress belongs to the player, party or session. Define what the remaining players can do while someone is gone. For couch co-op distinguish a disconnected device from leaving the party.
 
 **Existing mode.** Trace a single interruption across the last acknowledged action, authority state, disconnect detection, rejoin decision and first accepted input. Use anonymous test identities and a private test session. Capture relevant state versions and item counts without collecting tokens.
+
+## Build it
+
+The starting points below come from released games. Treat each number as a default to tune against your own measurements, not a target.
+
+- **Deterministic rules.** Step on a fixed clock. Take randomness only from a seeded generator and never read the wall clock, devices or renderer. Commands and a seed go in; state and events come out; saves are plain data. Run solo as a session with no guests so there is one code path. Fingerprint the build from a hash of its sources and refuse a mismatched peer.
+- **Host authority.** Guests send inputs at a fixed rate, about 30 Hz, repeating the last few in each message. Number presses so none is lost or applied twice. When a guest goes quiet, repeat its held state, such as movement, aim and holds, for about a quarter of a second, but never repeat a press. Predict the local player and draw others about 80 to 330 ms behind. This trusts the host, which suits co-op. Competitive play needs a trusted server.
+- **Fair evasion.** Hold a hit on a guest until the host has that guest's inputs from the moment they saw the attack, within a bound of about two thirds of a second, and judge it where the guest stood then.
+- **Bandwidth.** Send diffs every few steps on the fast channel and a reliable full snapshot about twice a second that carries low-priority state. Thin the diffs for a player over budget. Measure per guest.
+- **Return.** Prove identity with a per-session key, never a name. Reserve a dropped seat for a while, about 120 seconds, and stop a stale client, such as an old browser tab, without saving. On a goodbye the longest-present guest takes over at once; on silence, after a few seconds. Cap inbound messages by size and rate per type. In a browser, put a join code in the URL fragment so it is not sent with requests.
+
+When asked to implement, make the smallest change that works and add these deterministic cases as automated tests if the project has a test runner: ten minutes of inputs with loss and no press lost or doubled, an evasion in time on the guest's screen judged in time, and bandwidth under budget. Then run the checks in the last section and return the change with its evidence.
 
 ## Define the rejoin contract
 

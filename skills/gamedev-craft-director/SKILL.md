@@ -10,7 +10,7 @@ Keep one person or agent responsible for the player experience, integration and 
 ## Set the target
 
 - Define a moment the player should understand or enjoy, a repeatable way to reach it, the target hardware or input and one thing to preserve. Read relevant project constraints first.
-- For a new game, prove the decision with placeholders before spending time on production art. For an existing game, record the starting behavior and a regression case using the current build. Protect existing work, including uncommitted changes.
+- For a new game without an agreed concept, write one first with gamedev-craft-concept if installed. Then prove the decision with placeholders before spending time on production art. For an existing game, record the starting behavior and a regression case using the current build. Protect existing work, including uncommitted changes.
 - Keep a short queue in the session. For each task track owner, dependency, expected result and evidence. Start with the unknown most likely to invalidate the milestone.
 
 ## Assign roles
@@ -20,6 +20,7 @@ Use the user's model choices. When both families are available, a suggested setu
 - **Visual lead** owns gameplay captures, art direction, HUD, lighting, animation and visual implementation. Use Blender for meshes and an image tool for original concepts or textures when available and appropriate. Confirm scale, pivot, materials and readability after import at gameplay distance.
 - **Other specialists** can use Opus or Fable for simulation, controls, economy, audio logic, profiling and tests. Give each a bounded change with an observable result. A director can handle small jobs directly.
 - **Director** sets interfaces, resolves conflicts and reviews the combined build. For a shared scene, prefab, binary asset or generated file, name one writer. Parallelize only independent work. Workers return results to the director.
+- **GPU work runs in one queue.** On a single machine, run heavy GPU jobs one at a time in a queue: renders, bakes, image or model generation, auto-rigging and capture. Parallel jobs exhaust video memory and run slower or crash the machine. Before each job, close or unload other GPU users, such as a local model server, which once halved speed. Run CPU work, reviews and code changes beside the queue, and let the person see a long job's progress and stop it.
 
 Delegate only when requested or otherwise authorized and supported. Use only approved tools, providers and project material. A skill cannot connect separate clients. If switching providers is unavailable, supply a short handoff for a separate session or perform the roles sequentially. Identify what actually ran. Never imply a second opinion from a role you played yourself.
 

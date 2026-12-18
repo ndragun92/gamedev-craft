@@ -1,6 +1,6 @@
 ---
 name: gamedev-craft-shipping
-description: "Plan scoped game production work, independent feature review, decision records and player-facing release notes. Use when preparing a milestone or handing a feature across contributors."
+description: "Plan scoped game production work, asset records, build checks, independent feature review, decision records and player-facing release notes. Use when preparing a milestone or handing a feature across contributors."
 ---
 
 # Ship a change players can verify
@@ -8,6 +8,17 @@ description: "Plan scoped game production work, independent feature review, deci
 **New milestone.** Name one outcome visible to a player, the platforms affected and the smallest demonstration that would prove it. Identify shared contracts such as saves, input actions and event names before dividing work.
 
 **Existing release.** Compare against the last supported build or an identified baseline. Separate intended changes from incidental differences. Identify persistent data, compatibility risks and the recovery plan before applying migrations.
+
+## Build it
+
+The starting points below come from released games. Treat each number as a default to tune against your own measurements, not a target.
+
+- **No placeholder features.** Fail a test when a data row, such as a power, perk or listed number, has no behavior behind it. Build or remove listed features rather than hiding them.
+- **Asset records.** Keep a record beside each asset with source, license, tool, model or seed where relevant, parents, who picked it and a hash. Generate the asset table and credits from those records and edit only the records. Strip development-only records from the build.
+- **Decision records.** Besides the fields under Coordinate ownership, note who decided, the evidence and the sources read.
+- **Routine checks.** Type check where the language allows, and build. Check the interface at a small, a common and a large screen size. Run the tests for touched files while working and the whole suite before a commit. Arrange one fresh review per implementation rather than per step.
+
+When asked to implement, make the smallest change that works and add these deterministic cases as automated tests if the project has a test runner: every referenced asset ships, every event and achievement matches the platform's list, if it has one, and every data row has a rule behind it. Then run the checks in the last section and return the change with its evidence.
 
 ## Coordinate ownership
 

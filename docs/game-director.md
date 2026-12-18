@@ -12,7 +12,7 @@ If you use both providers, try this division of work. The model choices are reco
 | Visual lead, the team's eyes | Codex with **GPT-6.3 Astra** or a newer Astra at **high** | Inspect gameplay, create and implement visual assets, work in Blender, use image generation, adjust camera, lighting, animation, effects and UI. |
 | Nonvisual specialists | Opus or Fable subagents where supported | Handle gameplay systems, audio behavior, input, tools, performance and regression tests. Give each a specific question and a way to verify it. |
 
-Use medium effort for a bounded task with a clear test. Try high when a change crosses systems or the evidence conflicts. Model availability and effort controls vary by client. Check [OpenAI's Astra model page](https://developers.openai.com/api/docs/models/gpt-6.3-astra) and [Anthropic's effort guide](https://platform.claude.com/docs/en/build-with-claude/effort). Blender, image generation, capture and game control each require a tool the selected agent can actually use.
+Use medium effort for a bounded task with a clear test. Try high when a change crosses systems or the evidence conflicts. Model availability and effort controls vary by client. Check [OpenAI's Astra model page](https://developers.openai.com/api/docs/models/gpt-6.3-astra) and [Anthropic's effort guide](https://platform.claude.com/docs/en/build-with-claude/effort). Blender, image generation, capture and game control each require a tool the selected agent can actually use. On one machine, queue GPU jobs such as renders and generation and run them one at a time; parallel GPU jobs run slower or crash.
 
 ## Set up the workflow
 

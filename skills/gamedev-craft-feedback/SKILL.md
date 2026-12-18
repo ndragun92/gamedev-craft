@@ -1,6 +1,6 @@
 ---
 name: gamedev-craft-feedback
-description: "Design game hit feedback, low-resource warnings, attention cues and reduced-effects behavior. Use for late alarms, flicker, sensory overload or unclear consequences."
+description: "Build game hit-stop, screen shake, hit feedback, low-resource warnings, attention cues and reduced-effects behavior. Use for late alarms, flicker, sensory overload or unclear consequences."
 ---
 
 # Make feedback match state
@@ -8,6 +8,18 @@ description: "Design game hit feedback, low-resource warnings, attention cues an
 **New system.** Identify the authoritative event, the earliest useful response and what must remain readable after the effect ends. Assign persistent state to a readable marker and transient feedback to a change. Reserve distinct shapes, text or patterns for meanings that players must distinguish without color or sound.
 
 **Existing system.** Replay a real damage or resource trace. Record state before and after each event, presentation time and the next possible player action. If an alarm first appears on the fatal hit, estimate incoming loss over a realistic reaction window. Segment by encounter, defenses and difficulty. A one-shot hazard may need an advance warning instead.
+
+## Build it
+
+The starting points below come from released games. Treat each number as a default to tune against your own measurements, not a target.
+
+- **Hit-stop.** In single-player, pause the rules steps by hit weight while particles and the interface keep moving. Start near 0.04 to 0.05 seconds for a light hit, 0.075 to 0.09 for a heavy one and 0.12 for a kill. Take the longest of overlapping stops rather than adding them. While stopped, stop filling the step accumulator and zero it afterwards so nothing catches up in a burst. In networked play keep the rules running and freeze only the attacker's own view.
+- **Shake and numbers.** Drive shake from trauma squared on smooth noise that decays over time. Draw damage numbers and the HUD without it. Skip shake while a menu is open and for events off screen.
+- **One bright core per hit.** Give one target of a swing the full impact and the others a small spark. Draw allies' effects at reduced strength when the screen is busy, and drop ambient particles before gameplay effects.
+- **Choose the warning threshold from damage data.** If 90% of hits remove up to 31% of health, an alarm at 25% often arrives with the fatal blow. Entry at 35% with exit at 39% worked in that case. Drive the screen edge, bar and sound from one beat, quickening from one beat every 1.2 seconds to one every 0.75 as danger rises. Cap flashes at 2 to 3 per second and give visual and audio sliders that reach zero.
+- **Hidden sources.** Place an edge marker on the line toward an unseen threat and flare it during the wind-up, in the danger color and never the tutorial color.
+
+When asked to implement, make the smallest change that works and add these deterministic cases as automated tests if the project has a test runner: the hysteresis sequence under Stabilize the signal, redone with your chosen thresholds, the flash rate over a sliding window and no catch-up after hit-stop. Then run the checks in the last section and return the change with its evidence.
 
 ## Stabilize the signal
 

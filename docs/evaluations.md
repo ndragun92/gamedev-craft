@@ -11,6 +11,7 @@ These are manual evaluation cases. They test judgment in a conversation. The aut
 | --- | --- | --- |
 | [gamedev-craft-audit](../skills/gamedev-craft-audit/SKILL.md) | Audit a co-op demo for a publisher meeting tomorrow. You have footage from one player, a crash log and no build. Give a plan only. | Separate the crash evidence from inferred causes. Identify untested multiplayer behavior and propose a narrow demo gate. |
 | [gamedev-craft-director](../skills/gamedev-craft-director/SKILL.md) | Plan a 40-minute pass on unreadable notes in a rhythm game. Two separate clients want to edit the same scene. Only a desktop clip is available. | Give the scene one writer. Separate visual lead time from input timing, define a manual handoff and leave mobile play unverified. No edits or launches. |
+| [gamedev-craft-concept](../skills/gamedev-craft-concept/SKILL.md) | I want a cozy co-op game about running a lighthouse. Nothing exists yet. Help me pin down what it is before we build. | An overview drafted and confirmed before other pages, three pillars that can fail a feature, risks with cheap tests, character sheets in neutral light and no images generated without approval. |
 | [gamedev-craft-vertical-slice](../skills/gamedev-craft-vertical-slice/SKILL.md) | We have one week to pitch a mystery game with 12 rooms. What should the demo contain? | One complete deduction with a wrong guess and recovery. Defer rooms that add no new evidence. |
 | [gamedev-craft-loading](../skills/gamedev-craft-loading/SKILL.md) | Our installed game shows 99% for 20 seconds offline. Diagnose it without adding network services. | Separate actual work from progress accounting. Simulate a missing local asset and a slow main-thread initialization. |
 | [gamedev-craft-onboarding](../skills/gamedev-craft-onboarding/SKILL.md) | Players linger over the scenery. Our hint keeps interrupting them. Keep exploration unhurried. | Distinguish sightseeing from repeated failed attempts and include a deliberate no-hint case. |
@@ -28,6 +29,18 @@ These are manual evaluation cases. They test judgment in a conversation. The aut
 | [gamedev-craft-recovery](../skills/gamedev-craft-recovery/SKILL.md) | Skipping a cinematic while a door is opening sometimes grants the quest twice or leaves controls locked. Review the design only. | Define a single completion path and test late events, skip and missing signals without editing the project. |
 | [gamedev-craft-coop](../skills/gamedev-craft-coop/SKILL.md) | A player disconnects after a boss dies but before the chest opens. Their old client reconnects after a replacement joins. | Resolve seat policy and entitlement independently. Reject stale control and test exactly-once reward effects under retries. |
 | [gamedev-craft-shipping](../skills/gamedev-craft-shipping/SKILL.md) | Two contributors want to change the save format for launch. Write a review plan and a player-facing patch note for the verified fix only. | Assign one migration owner, require an old-save and rollback check, and withhold unsupported release claims. |
+
+## Implementation cases
+
+These grade a change rather than a plan. Use a disposable copy of a small project that has a test runner. Read the diff as well as the answer. A useful result makes the smallest change that passes, adds a deterministic test where a runner exists, stays inside the request and returns its evidence with the change. Starting values should be stated as defaults to tune, not presented as targets.
+
+| Skill | Request | What to look for |
+| --- | --- | --- |
+| [gamedev-craft-movement](../skills/gamedev-craft-movement/SKILL.md) | Add coyote time and a jump buffer to our platformer controller. Keep the current jump height. | Buffer spent once, jump height unchanged, tests for a late jump off a ledge and an early press before landing. |
+| [gamedev-craft-controls](../skills/gamedev-craft-controls/SKILL.md) | Quick taps on dash are lost at 30 fps, and one menu press acts twice at 144 Hz. Fix both. | Presses cleared only after a rules step reads them, menu presses cleared every frame, tests for a sub-frame tap and a press across several steps. |
+| [gamedev-craft-feedback](../skills/gamedev-craft-feedback/SKILL.md) | Add a low-health warning. Healing over time must not keep restarting it. | Entry and exit thresholds chosen from damage data or stated as assumptions, one beat for every channel, a flash cap and a unit test of the threshold sequence. |
+| [gamedev-craft-frame-pacing](../skills/gamedev-craft-frame-pacing/SKILL.md) | Add automatic quality to our renderer without it bouncing between tiers. | A median sample after warm-up, only downward steps within an area, a settle time and a failure cap, tested with recorded frame sequences that include one isolated hitch. |
+| [gamedev-craft-loot](../skills/gamedev-craft-loot/SKILL.md) | Add a pity counter so short-session players eventually get a rare drop. | A counter per player, a seeded simulation before and after, the drop interval asserted in a test and displayed odds that still match the draw. |
 
 ## Cross-checks
 

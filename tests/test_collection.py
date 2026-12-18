@@ -10,6 +10,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "skills"
 NAMES = sorted(p.name for p in SKILLS.iterdir())
+# Whole-game skills. They have no Build it section and no lessons of their own.
+GENERALISTS = {"gamedev-craft-audit", "gamedev-craft-concept", "gamedev-craft-director"}
 
 
 def read(path):
@@ -39,6 +41,14 @@ class Collection(unittest.TestCase):
                 self.assertTrue(body.strip())
                 self.assertNotRegex(raw, r"[\x00-\x08\x0b-\x1f\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]")
                 self.assertNotRegex(raw, r"(?i)(?:\b[a-z]:[\\/]|/Users/|/home/|file://|<!--|<script|\[TODO:)")
+                # Skills stay general. Only the docs name the games the lessons came from.
+                self.assertNotRegex(raw, r"(?i)lullwood|kringle|\bilo\b")
+                if name in GENERALISTS:
+                    self.assertNotIn("\n## Build it\n", body)
+                else:
+                    self.assertEqual(body.count("\n## Build it\n"), 1)
+                    section = body.split("\n## Build it\n", 1)[1].split("\n## ", 1)[0]
+                    self.assertGreaterEqual(section.count("\n- "), 3)
 
     def test_documented_skills_and_lessons(self):
         for file in ("README.md", "docs/evaluations.md"):
@@ -47,9 +57,10 @@ class Collection(unittest.TestCase):
         rows = re.findall(r"^\| (\d+) \| .*?\.\./skills/([^/]+)/SKILL.md\) \|$",
                           read(ROOT / "docs/lessons.md"), re.MULTILINE)
         self.assertEqual([int(n) for n, _ in rows], list(range(1, 61)))
-        self.assertEqual({name for _, name in rows}, set(NAMES) - {
-            "gamedev-craft-audit", "gamedev-craft-director",
-        })
+        self.assertEqual({name for _, name in rows}, set(NAMES) - GENERALISTS)
+        readme = read(ROOT / "README.md")
+        self.assertIn(f"**{len(NAMES)} Agent Skills", readme)
+        self.assertIn(f"{len(NAMES) - len(GENERALISTS)} specialist skills", readme)
 
     def test_local_links_and_images(self):
         for doc in ROOT.rglob("*.md"):

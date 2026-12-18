@@ -2,9 +2,9 @@
 
 [Website](https://ndragun92.github.io/gamedev-craft/) · [Interactive installer guide](https://ndragun92.github.io/gamedev-craft/#install) · [Game director workflow](docs/game-director.md)
 
-**19 Agent Skills for Codex and Claude Code, plus 60 lessons learned building two browser games.**
+**20 Agent Skills for Codex and Claude Code, plus 60 lessons learned building two browser games.**
 
-Use them to scope a first playable demo, diagnose a problem in a running game or review a change before release. Each skill is a standalone Markdown file. You can also use the [60 review questions](docs/lessons.md) without an agent.
+Use them to scope a first playable demo, build a feature, diagnose a problem in a running game or review a change before release. Each skill is a standalone Markdown file. You can also use the [60 review questions](docs/lessons.md) without an agent.
 
 | [Lullwood](https://opengame.io/g/qweehe53jc) | [Kringle: The Last Watch](https://opengame.io/@ndragun/kringle-the-last-watch) |
 | --- | --- |
@@ -15,7 +15,9 @@ Use them to scope a first playable demo, diagnose a problem in a running game or
 
 ## Start with a game audit
 
-Install [gamedev-craft-audit](skills/gamedev-craft-audit/SKILL.md) if you want to know what to work on next. The audit works independently of the director and 17 specialist skills.
+Starting a new game? Write its concept first with [gamedev-craft-concept](skills/gamedev-craft-concept/SKILL.md), then scope a demo with [gamedev-craft-vertical-slice](skills/gamedev-craft-vertical-slice/SKILL.md).
+
+Install [gamedev-craft-audit](skills/gamedev-craft-audit/SKILL.md) if you want to know what to work on next. The audit works independently of the director, the concept skill and 17 specialist skills.
 
 **Codex**
 
@@ -94,14 +96,15 @@ To update, compare your installed copy with the new file and preserve any local 
 
 ## Skill catalog
 
-For a whole-game review, use [gamedev-craft-audit](skills/gamedev-craft-audit/SKILL.md). To coordinate a milestone, use [Game Director](docs/game-director.md). For a specific issue, pick a specialist below.
+For a whole-game review, use [gamedev-craft-audit](skills/gamedev-craft-audit/SKILL.md). To coordinate a milestone, use [Game Director](docs/game-director.md). For a specific issue, pick a specialist below. Each specialist also has a **Build it** section with structures and starting values taken from released games, for when you are adding the feature rather than fixing it.
 
 ### Start and finish a session
 
 | Skill | When to use it |
 | --- | --- |
+| [gamedev-craft-concept](skills/gamedev-craft-concept/SKILL.md) | Write the concept and design bible first: pillars, loop, story, world, look and concept art the owner picks. |
 | [gamedev-craft-vertical-slice](skills/gamedev-craft-vertical-slice/SKILL.md) | Decide what a prototype must prove, what to cut and why a player might return. |
-| [gamedev-craft-loading](skills/gamedev-craft-loading/SKILL.md) | Find the work behind a black screen or a stalled progress bar. |
+| [gamedev-craft-loading](skills/gamedev-craft-loading/SKILL.md) | Budget startup, or find the work behind a black screen or a stalled progress bar. |
 | [gamedev-craft-onboarding](skills/gamedev-craft-onboarding/SKILL.md) | Teach a decision, recognize repeated failure and retire a stale hint. |
 | [gamedev-craft-recovery](skills/gamedev-craft-recovery/SKILL.md) | Shorten retries and make skips, checkpoints and scripted waits reliable. |
 
@@ -109,9 +112,9 @@ For a whole-game review, use [gamedev-craft-audit](skills/gamedev-craft-audit/SK
 
 | Skill | When to use it |
 | --- | --- |
-| [gamedev-craft-controls](skills/gamedev-craft-controls/SKILL.md) | Trace missed inputs, focus changes, remapping and shortcut conflicts. |
-| [gamedev-craft-movement](skills/gamedev-craft-movement/SKILL.md) | Reconcile visible surfaces, collision, slopes and moving platforms. |
-| [gamedev-craft-level-design](skills/gamedev-craft-level-design/SKILL.md) | Diagnose wrong turns and check authored and generated routes. |
+| [gamedev-craft-controls](skills/gamedev-craft-controls/SKILL.md) | Build input buffering and bindings, or trace missed inputs, focus changes and shortcut conflicts. |
+| [gamedev-craft-movement](skills/gamedev-craft-movement/SKILL.md) | Build a controller and camera, or reconcile visible surfaces, collision, slopes and moving platforms. |
+| [gamedev-craft-level-design](skills/gamedev-craft-level-design/SKILL.md) | Lay out readable routes, diagnose wrong turns and check authored and generated routes. |
 | [gamedev-craft-encounters](skills/gamedev-craft-encounters/SKILL.md) | Measure openings, enemy pressure, attack warnings and forced waiting. |
 | [gamedev-craft-loot](skills/gamedev-craft-loot/SKILL.md) | Simulate useful drops, droughts and duplicates across play styles. |
 | [gamedev-craft-coop](skills/gamedev-craft-coop/SKILL.md) | Resolve reconnects, seat ownership and reward delivery. |
@@ -129,8 +132,8 @@ For a whole-game review, use [gamedev-craft-audit](skills/gamedev-craft-audit/SK
 
 | Skill | When to use it |
 | --- | --- |
-| [gamedev-craft-frame-pacing](skills/gamedev-craft-frame-pacing/SKILL.md) | Investigate long frames, first-use stalls and adaptive quality. |
-| [gamedev-craft-playtesting](skills/gamedev-craft-playtesting/SKILL.md) | Reproduce feedback, isolate test tools and interpret drop-off. |
+| [gamedev-craft-frame-pacing](skills/gamedev-craft-frame-pacing/SKILL.md) | Build adaptive quality and warm-up, or investigate long frames and first-use stalls. |
+| [gamedev-craft-playtesting](skills/gamedev-craft-playtesting/SKILL.md) | Build debug tools and jump-to-state starts, reproduce feedback and interpret drop-off. |
 | [gamedev-craft-shipping](skills/gamedev-craft-shipping/SKILL.md) | Define ownership, review a release and write player-facing notes. |
 
 ## Worked example
