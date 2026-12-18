@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'sha256-gxZujSi4x8mCn93jmx1BESWQAFAhTDv3n9zukAfVGvM='; connect-src 'self' https://api.github.com/repos/ndragun92/gamedev-craft; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'sha256-2Kjhgxbuv2nAmgloU9NnBRGSq/EZREuGaPURb8O332k='; connect-src 'self' https://api.github.com/repos/ndragun92/gamedev-craft; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GameDev Craft — Game development skills for Codex and Claude Code</title>
 <meta name="description" content="Explore 19 open-source game development skills for Codex and Claude Code. Audit a game, plan a playable demo and improve movement, audio and performance.">
@@ -203,6 +203,18 @@ aside h3{letter-spacing:-.03em;font-size:21px}
 @media(max-width:540px){.git-word{display:none}}
 @media(max-width:480px){.star-slot{width:56px;padding-left:9px;gap:4px;font-size:14px}.counted .star-slot .star{width:14px;height:14px}}
 @media(max-width:365px){header .brand{font-size:16px;gap:4px}header .brand img{width:24px;height:24px}.git>svg{width:17px}.star-slot{width:49px;gap:3px;padding-left:6px}}
+
+.landscape{position:absolute;inset:auto 0 0;z-index:-2;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .35s ease}
+.landscape.ready{opacity:1;background:#040d21}
+.world,.plane{position:absolute;left:0;top:0;width:1942px;height:809px;transform-origin:0 0}
+.plane{will-change:transform}
+.tile{background-size:100% 100%;background-repeat:no-repeat}
+.resting .lights i{animation-play-state:paused}
+.plane canvas{display:block;max-width:none;user-select:none;pointer-events:none}
+.moonlight,.corona{mix-blend-mode:screen;will-change:opacity}
+.moonlight{background:radial-gradient(ellipse 52% 49% at center,#eeffbd38 0%,#d1ffa154 42%,#caffc9b0 52%,#6bfed962 57%,#47eaba24 69%,transparent 86%)}
+.corona{background:radial-gradient(ellipse 50% 49% at center,#afffc154 0%,#51ffc5c9 37%,#3cfac973 50%,#51e4fc30 68%,transparent 96%)}
+@media (prefers-reduced-motion:reduce){.lights.paused{display:none}}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GameDev Craft">
@@ -237,7 +249,7 @@ aside h3{letter-spacing:-.03em;font-size:21px}
 <main>
 <section class="hero" aria-label="Introduction">
 <picture>
-<source media="(max-width: 700px)" type="image/avif" srcset="valley-mobile.avif" width="850" height="603">
+<source media="(max-width: 700px)" type="image/avif" srcset="valley-mobile.avif" width="680" height="483">
 <source type="image/avif" srcset="valley-wide.avif 1560w, valley-full.avif 1942w" sizes="100vw">
 <img class="scene" src="valley.webp" srcset="valley-sm.webp 1100w, valley.webp 1942w" sizes="100vw" width="1942" height="809" fetchpriority="high" alt="">
 </picture>
@@ -248,7 +260,7 @@ aside h3{letter-spacing:-.03em;font-size:21px}
 <p>19 game development skills for <strong>Codex</strong> and <strong>Claude&nbsp;Code</strong>. Go from first playable to polished release, in any engine.</p>
 <div class="actions"><a href="#install" class="btn main">Install skills <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down"/></svg></a><a href="#library" class="btn"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-grid"/></svg> Browse skills</a></div>
 </div>
-<button id="motion" class="square enhanced" aria-label="Pause fireflies"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pause"/></svg></button>
+<button id="motion" class="square enhanced" aria-label="Pause scene animation"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pause"/></svg></button>
 </section>
 <section class="wrap block" id="library">
 <div class="row"><h2>Skill library</h2>

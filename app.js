@@ -31,7 +31,8 @@ const lights = $('.lights');
 function pause(stop) {
   lights.classList.toggle('paused', stop);
   icon(motion, stop ? 'play' : 'pause');
-  motion.setAttribute('aria-label', (stop ? 'Play' : 'Pause') + ' fireflies');
+  motion.setAttribute('aria-label', (stop ? 'Play' : 'Pause') + ' scene animation');
+  updateScene();
 }
 for (let i = 0; i < 21; i++) {
   const mote = document.createElement('i');
@@ -40,9 +41,38 @@ for (let i = 0; i < 21; i++) {
   mote.style.animationDelay = -i * .71 + 's';
   lights.append(mote);
 }
-pause(reduced.matches);
-reduced.addEventListener('change', () => pause(reduced.matches));
+// The poster and page controls are available before the optional scene.
+const connection = navigator.connection;
+const conserve = connection?.saveData || ['slow-2g', '2g'].includes(connection?.effectiveType);
+const hero = $('.hero');
+let visible = false;
+let scheduled = false;
+let started = false;
+function updateScene() {
+  const resting = !visible || document.hidden || dialog.open;
+  hero.classList.toggle('resting', resting);
+  if (resting || started || scheduled || lights.classList.contains('paused')) return;
+  scheduled = true;
+  const load = () => {
+    scheduled = false;
+    if (hero.classList.contains('resting') || lights.classList.contains('paused')) return;
+    started = true;
+    import('./parallax.js').catch(() => { /* Keep the poster and fireflies. */ });
+  };
+  if (window.requestIdleCallback) requestIdleCallback(load, {timeout: 1000});
+  else requestAnimationFrame(load);
+}
+pause(reduced.matches || conserve);
+reduced.addEventListener('change', () => pause(reduced.matches || conserve));
 motion.onclick = () => pause(!lights.classList.contains('paused'));
+window.addEventListener('load', () => {
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    updateScene();
+  }).observe($('.scene'));
+  new MutationObserver(updateScene).observe(dialog, {attributes:true, attributeFilter:['open']});
+  document.addEventListener('visibilitychange', updateScene);
+}, {once:true});
 
 const search = $('input');
 const categories = all('.filters button');
@@ -98,7 +128,7 @@ function update() {
   const folder = every ? 'all' : 'gamedev-craft-' + pick.value;
   all('[data-agent]').forEach(button => pressed(button, agent === button.dataset.agent));
   $('#cmd').textContent = 'python tools/install.py --agent ' + agent + ' --project "../my-game" ' + folder;
-  $('#source').textContent = every ? 'all 18 folders' : folder;
+  $('#source').textContent = every ? 'all ' + cards.length + ' folders' : folder;
   $('#source').href = 'https://github.com/ndragun92/gamedev-craft/tree/main/skills' + (every ? '' : '/' + folder);
   $('#what').textContent = every ? 'each skill folder' : 'the folder';
   $('#dest').textContent = agent === 'codex' ? '.agents/skills/' : '.claude/skills/';
