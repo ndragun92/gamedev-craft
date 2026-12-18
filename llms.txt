@@ -1,6 +1,6 @@
 # GameDev Craft
 
-> An MIT-licensed collection of 20 game development skills for Codex and Claude Code, with 60 practical playtest checks.
+> An MIT-licensed collection of game development skills for Codex and Claude Code, with 60 practical playtest checks.
 
 Each skill is a standalone Markdown file. The game audit helps identify priorities. Game Director coordinates a milestone. Game concept writes the design bible for a new game. The remaining skills each address a specific part of development.
 
