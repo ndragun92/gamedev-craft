@@ -95,7 +95,7 @@ function filter() {
   $('#empty').hidden = count > 0;
   more.hidden = !limit;
   more.setAttribute('aria-expanded', String(expanded));
-  more.firstChild.textContent = expanded ? 'Show fewer ' : 'Show all 19 skills ';
+  more.firstChild.textContent = expanded ? 'Show fewer ' : 'Show all ' + cards.length + ' skills ';
   icon(more, expanded ? 'back' : 'plus');
 }
 categories.forEach(button => button.onclick = () => {

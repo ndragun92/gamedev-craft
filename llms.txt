@@ -1,8 +1,8 @@
 # GameDev Craft
 
-> An MIT-licensed collection of 19 game development skills for Codex and Claude Code, with 60 practical playtest checks.
+> An MIT-licensed collection of 20 game development skills for Codex and Claude Code, with 60 practical playtest checks.
 
-Each skill is a standalone Markdown file. The game audit helps identify priorities. Game Director coordinates a milestone. The remaining skills each address a specific part of development.
+Each skill is a standalone Markdown file. The game audit helps identify priorities. Game Director coordinates a milestone. Game concept writes the design bible for a new game. The remaining skills each address a specific part of development.
 
 ## Start here
 
@@ -17,6 +17,7 @@ Each skill is a standalone Markdown file. The game audit helps identify prioriti
 
 - [Game audit](https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-audit/SKILL.md): Find gaps in your build and get a prioritized plan for what to fix first.
 - [Game director](https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-director/SKILL.md): Coordinate visual and engineering work, review each change and test the combined build.
+- [Game concept](https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-concept/SKILL.md): Write the design bible and pick concept art before you build the first slice.
 - [Movement](https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-movement/SKILL.md): Smooth out jitter, fix false footholds and keep players grounded on moving surfaces.
 - [Encounters](https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-encounters/SKILL.md): Tune enemy pressure, attack warnings and openings so every loss feels fair.
 - [Visual readability](https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-visual-readability/SKILL.md): Check lighting, effects and HUD legibility at the scale players actually see.

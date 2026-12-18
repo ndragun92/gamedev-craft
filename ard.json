@@ -23,6 +23,17 @@
       ]
     },
     {
+      "identifier": "urn:air:ndragun92.github.io:gamedev-craft:concept",
+      "displayName": "GameDev Craft — Game concept",
+      "description": "Write the design bible and pick concept art before you build the first slice.",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-concept/SKILL.md",
+      "representativeQueries": [
+        "I am starting a new game. Help me write its concept and design bible: pillars, core loop, story, world and look. List the concept art to make and the questions you need me to answer. Plan only.",
+        "Write the design bible and pick concept art before you build the first slice."
+      ]
+    },
+    {
       "identifier": "urn:air:ndragun92.github.io:gamedev-craft:movement",
       "displayName": "GameDev Craft — Movement",
       "description": "Smooth out jitter, fix false footholds and keep players grounded on moving surfaces.",
