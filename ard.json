@@ -1,0 +1,213 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:ndragun92.github.io:gamedev-craft:audit",
+      "displayName": "GameDev Craft — Game audit",
+      "description": "Find gaps in your build and get a prioritized plan for what to fix first.",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-audit/SKILL.md",
+      "representativeQueries": [
+        "Review my current game against a high production bar for its genre. What works, what is missing, and what should I fix first? Include evidence and a test for each fix. Review only.",
+        "Find gaps in your build and get a prioritized plan for what to fix first."
+      ]
+    },
+    {
+      "identifier": "urn:air:ndragun92.github.io:gamedev-craft:director",
+      "displayName": "GameDev Craft — Game director",
+      "description": "Coordinate visual and engineering work, review each change and test the combined build.",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-director/SKILL.md",
+      "representativeQueries": [
+        "Direct a pass on our demo. Players miss a danger cue. Give Codex the visual review and a Claude specialist the timing check where available. Define ownership and a playtest. Plan only.",
+        "Coordinate visual and engineering work, review each change and test the combined build."
+      ]
+    },
+    {
+      "identifier": "urn:air:ndragun92.github.io:gamedev-craft:movement",
+      "displayName": "GameDev Craft — Movement",
+      "description": "Smooth out jitter, fix false footholds and keep players grounded on moving surfaces.",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-movement/SKILL.md",
+      "representativeQueries": [
+        "My moving platform looks smooth but the rider jitters. Trace the platform, rider and camera. Keep saved replays identical. Propose a fix and a regression test.",
+        "Smooth out jitter, fix false footholds and keep players grounded on moving surfaces."
+      ]
+    },
+    {
+      "identifier": "urn:air:ndragun92.github.io:gamedev-craft:encounters",
+      "displayName": "GameDev Craft — Encounters",
+      "description": "Tune enemy pressure, attack warnings and openings so every loss feels fair.",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-encounters/SKILL.md",
+      "representativeQueries": [
+        "My melee players barely get a hit in after dodging the boss. Map the attack windows, recommend one change and check how it affects ranged play.",
+        "Tune enemy pressure, attack warnings and openings so every loss feels fair."
+      ]
+    },
+    {
+      "identifier": "urn:air:ndragun92.github.io:gamedev-craft:visual-readability",
+      "displayName": "GameDev Craft — Visual readability",
+      "description": "Check lighting, effects and HUD legibility at the scale players actually see.",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-visual-readability/SKILL.md",
+      "representativeQueries": [
+        "Check whether players can distinguish hazards and safe edges under the brightest effects. Compare two low-cost changes without altering the art direction.",
+        "Check lighting, effects and HUD legibility at the scale players actually see."
+      ]
+    },
+    {
+      "identifier": "urn:air:ndragun92.github.io:gamedev-craft:audio",
+      "displayName": "GameDev Craft — Game audio",
+      "description": "Balance the mix and make important cues recognizable in a busy scene.",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-audio/SKILL.md",
+      "representativeQueries": [
+        "Review my mix for signals players could miss. Check competing sounds and name an alternative visual cue for each essential warning.",
+        "Balance the mix and make important cues recognizable in a busy scene."
+      ]
+    },
+    {
+      "identifier": "urn:air:ndragun92.github.io:gamedev-craft:frame-pacing",
+      "displayName": "GameDev Craft — Frame pacing",
+      "description": "Track down slow frames, first-use hitches and unstable graphics settings.",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-frame-pacing/SKILL.md",
+      "representativeQueries": [
+        "The first spell stutters but later casts are fine. Help me isolate the cause and compare cold and warm captures before changing quality.",
+        "Track down slow frames, first-use hitches and unstable graphics settings."
+      ]
+    },
+    {
+      "identifier": "urn:air:ndragun92.github.io:gamedev-craft:vertical-slice",
+      "displayName": "GameDev Craft — Vertical slice",
+      "description": "Choose the smallest playable demo that proves the core idea.",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-vertical-slice/SKILL.md",
+      "representativeQueries": [
+        "I have one weekend to prove my game idea. Identify the core decision, the smallest playable slice and the features I should defer.",
+        "Choose the smallest playable demo that proves the core idea."
+      ]
+    },
+    {
+      "identifier": "urn:air:ndragun92.github.io:gamedev-craft:onboarding",
+      "displayName": "GameDev Craft — Onboarding",
+      "description": "Teach a mechanic through play and help stuck players without spoiling discovery.",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-onboarding/SKILL.md",
+      "representativeQueries": [
+        "Review my opening and decide what players can learn through play. Suggest a cue that appears after failed attempts without interrupting exploration.",
+        "Teach a mechanic through play and help stuck players without spoiling discovery."
+      ]
+    },
+    {
+      "identifier": "urn:air:ndragun92.github.io:gamedev-craft:level-design",
+      "displayName": "GameDev Craft — Level design",
+      "description": "Make routes, landmarks and optional paths readable in any environment.",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-level-design/SKILL.md",
+      "representativeQueries": [
+        "Players miss the intended exit when they backtrack. Trace what they can see at the wrong turn. Suggest a change that preserves side routes.",
+        "Make routes, landmarks and optional paths readable in any environment."
+      ]
+    },
+    {
+      "identifier": "urn:air:ndragun92.github.io:gamedev-craft:controls",
+      "displayName": "GameDev Craft — Controls",
+      "description": "Resolve missed actions, remapping issues and platform shortcut conflicts.",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-controls/SKILL.md",
+      "representativeQueries": [
+        "Trace a missed input from the device through the action map to the game state. Test simultaneous presses, a remapped binding and focus loss.",
+        "Resolve missed actions, remapping issues and platform shortcut conflicts."
+      ]
+    },
+    {
+      "identifier": "urn:air:ndragun92.github.io:gamedev-craft:feedback",
+      "displayName": "GameDev Craft — Player feedback",
+      "description": "Design clear hit reactions, steady warnings and reduced-motion options.",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-feedback/SKILL.md",
+      "representativeQueries": [
+        "My low-health warning flickers when healing and taking damage. Review the event sequence, propose stable thresholds and include a motion-free cue.",
+        "Design clear hit reactions, steady warnings and reduced-motion options."
+      ]
+    },
+    {
+      "identifier": "urn:air:ndragun92.github.io:gamedev-craft:character-animation",
+      "displayName": "GameDev Craft — Character animation",
+      "description": "Connect silhouettes, poses and footsteps to motion at gameplay scale.",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-character-animation/SKILL.md",
+      "representativeQueries": [
+        "My character slides while switching from walk to run. Check contact timing and transition phases, including motion relative to a moving floor.",
+        "Connect silhouettes, poses and footsteps to motion at gameplay scale."
+      ]
+    },
+    {
+      "identifier": "urn:air:ndragun92.github.io:gamedev-craft:loot",
+      "displayName": "GameDev Craft — Loot balance",
+      "description": "Model reward droughts, useful drops and the choices different players face.",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-loot/SKILL.md",
+      "representativeQueries": [
+        "Check whether casual players go too long without a useful reward. Design a repeatable comparison across inventories and play frequencies.",
+        "Model reward droughts, useful drops and the choices different players face."
+      ]
+    },
+    {
+      "identifier": "urn:air:ndragun92.github.io:gamedev-craft:loading",
+      "displayName": "GameDev Craft — Loading",
+      "description": "Measure the path to first input and give stalled loads a way to recover.",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-loading/SKILL.md",
+      "representativeQueries": [
+        "My loading bar sticks at 99%. Map the work behind it. Identify what can be deferred and how to recover from a failed dependency.",
+        "Measure the path to first input and give stalled loads a way to recover."
+      ]
+    },
+    {
+      "identifier": "urn:air:ndragun92.github.io:gamedev-craft:recovery",
+      "displayName": "GameDev Craft — Recovery",
+      "description": "Protect progress when a retry, cinematic skip or scene change fails.",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-recovery/SKILL.md",
+      "representativeQueries": [
+        "Review my checkpoint and skip paths. Identify where control can stay locked or progress can be awarded twice. Give a test for every exit.",
+        "Protect progress when a retry, cinematic skip or scene change fails."
+      ]
+    },
+    {
+      "identifier": "urn:air:ndragun92.github.io:gamedev-craft:coop",
+      "displayName": "GameDev Craft — Co-op",
+      "description": "Restore player identity, inventory and control after a disconnect.",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-coop/SKILL.md",
+      "representativeQueries": [
+        "A player disconnects as a reward is granted. Check seat ownership, stale input and duplicate rewards when the player returns.",
+        "Restore player identity, inventory and control after a disconnect."
+      ]
+    },
+    {
+      "identifier": "urn:air:ndragun92.github.io:gamedev-craft:playtesting",
+      "displayName": "GameDev Craft — Playtesting",
+      "description": "Turn confusing player reports into reproducible cases and useful tests.",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-playtesting/SKILL.md",
+      "representativeQueries": [
+        "Players leave during the third room. Plan a short playtest without new telemetry and explain how to distinguish confusion from technical failure.",
+        "Turn confusing player reports into reproducible cases and useful tests."
+      ]
+    },
+    {
+      "identifier": "urn:air:ndragun92.github.io:gamedev-craft:shipping",
+      "displayName": "GameDev Craft — Shipping",
+      "description": "Set release criteria, verify changes and write useful player-facing notes.",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-shipping/SKILL.md",
+      "representativeQueries": [
+        "Review my release plan. Identify the riskiest compatibility check, assign ownership and draft notes only for verified changes.",
+        "Set release criteria, verify changes and write useful player-facing notes."
+      ]
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-@font-face{font-family:Space;src:url(space.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:Space;src:url(space.woff2) format("woff2");font-weight:300 700;font-display:optional}
 :root{color-scheme:dark;--bg:#070d18;--ink:#f6f8ff;--dim:#b3bfd3;--line:#243248;--mint:#62f5c2;--panel:#0e1726;--mono:ui-monospace,Consolas,monospace}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 Space,Arial,sans-serif}
@@ -7,7 +7,10 @@ button,select,summary{cursor:pointer}
 a{color:inherit;text-decoration:none}
 button,a,select{touch-action:manipulation;transition:background .16s,color .16s,border-color .16s,transform .16s}
 :focus-visible,.search:focus-within{outline:3px solid #ffcf75;outline-offset:4px}
-[hidden],.enhanced{display:none!important}
+[hidden]{display:none!important}
+/* Keep space for controls while the deferred script initializes. */
+.enhanced{visibility:hidden}
+@media (scripting:none){.enhanced{display:none!important}}
 .sr,.skip:not(:focus){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .skip:focus{position:absolute;background:var(--mint);color:var(--bg);padding:12px;z-index:5}
 .wrap{width:min(86%,1200px);margin:auto}
@@ -22,11 +25,12 @@ nav a:hover,footer a:hover,.link,.steps a{color:var(--mint)}
 .ico{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;flex:none;vertical-align:middle}
 .btn,.square{background:#0b1528de;border:1px solid #455770;justify-content:center;gap:10px;font-weight:700;width:fit-content;border-radius:8px;min-height:50px;padding:0 23px}
 .btn:hover,.square:hover,.filters button:hover{background:#182941;border-color:#7892ac}
-.git{background:transparent;border-color:#354259;font-size:15px;min-height:40px;padding:0 16px}
+.git{background:transparent;border-color:#354259;font-size:15px;min-height:40px;padding:0 12px 0 16px;line-height:20px}
 .git .ico,footer .ico,.steps p .ico{width:16px;height:16px}
 .square{display:inline-flex;padding:0;width:40px;min-height:40px;flex:none;border-color:var(--line)}
 #menu{display:none}
 .hero{isolation:isolate;position:relative;overflow:hidden;display:flex;background:#030919;min-height:clamp(535px,42.5vw,810px)}
+.hero picture{display:contents}
 .scene,.hero:after,.lights{position:absolute;inset:0;width:100%;height:100%;z-index:-3;object-fit:cover;object-position:55% top;pointer-events:none}
 .hero:after{content:"";z-index:-2;background:linear-gradient(90deg,#03081688 0%,#03081660 32%,transparent 57%),linear-gradient(0deg,var(--bg),transparent 14%)}
 .lights{z-index:-1}
@@ -111,10 +115,11 @@ nav{gap:23px;position:static;transform:none}.intro h1 img{width:43vw}.intro p{ma
 }
 @media(max-width:820px){
 .split{grid-template-columns:1fr;gap:30px}.split>div:first-child p{max-width:560px}
-.bar{gap:12px}.git{margin-left:auto}.js #menu{display:inline-flex}
+.bar{gap:12px}.git{margin-left:auto}#menu{display:inline-flex}
 header .bar{height:auto;min-height:66px;flex-wrap:wrap;padding:10px 0}
 nav{order:4;width:100%;padding:10px 0;justify-content:space-evenly}
-.js nav{display:none}.js nav.open{display:flex}
+nav{display:none}nav.open{display:flex}
+@media (scripting:none){nav{display:flex}}
 .block{padding:55px 0}.intro .btn{font-size:15px;padding:0 15px}
 .intro p{max-width:46vw}.intro h1 img{width:45vw}
 .skill{padding:21px}.filters button{padding:0 12px}
@@ -131,18 +136,18 @@ nav{order:4;width:100%;padding:10px 0;justify-content:space-evenly}
 #motion{bottom:5%;right:5%}
 #library{padding-top:27px}#library .row{align-items:stretch;flex-direction:column}
 .search input{width:100%;min-width:0}kbd{display:none}
-.filters{margin:18px 0;gap:7px}.filters button{padding:0 12px;min-height:39px}
+.filters{margin:18px 0;gap:7px}.filters button{padding:0 8px;min-height:39px}
 .cards{grid-template-columns:1fr;gap:13px}.skill h3{margin-top:17px}.skill p{margin-top:8px}.pixel{width:38px;height:38px}
 footer .brand{width:100%}footer .bar{gap:18px}
 .book ol{font-size:19px}.js .book ol{min-height:9em}
 }
 @media(max-width:480px){
-.brand{font-size:18px;gap:7px}.brand img{width:29px;height:29px}.git{font-size:14px;gap:6px;padding:0 10px}.git .ico{display:none}
+.brand{font-size:18px;gap:7px}.brand img{width:29px;height:29px}.git{font-size:14px;gap:6px;padding:0 10px}
 header .bar{gap:8px}.steps,.book,dialog{padding:19px}
 .intro .btn{padding:0 13px}.actions .ico{width:16px}
 }
 @media(max-width:365px){
-.git{font-size:0;gap:0}.intro .btn{font-size:14px;padding:0 8px}.agents button{padding:0 10px}
+.git{gap:4px;padding:0 6px}.intro .btn{font-size:14px;padding:0 8px}.agents button{padding:0 10px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 aside{border-left:2px solid #ffc669;padding-left:22px;margin-top:48px}
@@ -158,3 +163,21 @@ aside h3{letter-spacing:-.03em;font-size:21px}
 .team .btn{flex:none}
 @media(max-width:820px){.team{align-items:flex-start;flex-direction:column;gap:24px;margin-top:48px}}
 .sprite{position:absolute}
+/* Native scrollbars keep the platform's sizing and input behavior. */
+@media (forced-colors:none){
+  :root,dialog{scrollbar-color:#43caa4 #0c1625}
+  @supports not (scrollbar-color:auto){
+    ::-webkit-scrollbar-track{background:#0c1625}
+    ::-webkit-scrollbar-thumb{background:#43caa4;border:3px solid #0c1625;border-radius:12px}
+  }
+}
+.star-slot{width:66px;height:20px;border-left:1px solid #354259;display:flex;align-items:center;justify-content:center;gap:5px;padding-left:12px;font-size:15px;line-height:20px;font-variant-numeric:tabular-nums}
+.star-slot .star,.counted .star-slot .ico{display:none}
+.counted .star-slot .star{display:block;color:#ffce71;width:16px;height:16px;flex:none}
+.star-slot #stars:empty{display:none}
+.credit{display:flex;align-items:center;gap:5px}
+.credit span{color:var(--mint)}
+@media(max-width:700px){footer .credit{width:100%}}
+@media(max-width:540px){.git-word{display:none}}
+@media(max-width:480px){.star-slot{width:56px;padding-left:9px;gap:4px;font-size:14px}.counted .star-slot .star{width:14px;height:14px}}
+@media(max-width:365px){header .brand{font-size:16px;gap:4px}header .brand img{width:24px;height:24px}.git>svg{width:17px}.star-slot{width:49px;gap:3px;padding-left:6px}}

@@ -189,3 +189,44 @@ update();
 filter();
 document.documentElement.classList.add('js');
 all('.enhanced').forEach(element => element.classList.remove('enhanced'));
+
+// Cache only the public count and its timestamp. The link still works offline.
+async function updateStars() {
+  const key = 'gamedev-craft:stars';
+  const link = $('.git');
+  const label = link.getAttribute('aria-label');
+  const valid = value => Number.isSafeInteger(value) && value >= 0;
+  function showCount(count) {
+    const short = new Intl.NumberFormat('en', {notation: 'compact', maximumFractionDigits: 1});
+    $('#stars').textContent = short.format(count);
+    link.classList.add('counted');
+    link.title = link.ariaLabel = label + ' · ' + count.toLocaleString('en') +
+      (count === 1 ? ' star' : ' stars');
+  }
+  try {
+    const cached = JSON.parse(localStorage.getItem(key));
+    if (valid(cached?.count) && valid(cached.time)) {
+      const age = Date.now() - cached.time;
+      if (age >= 0 && age < 3600000) {
+        showCount(cached.count);
+        return;
+      }
+    }
+  } catch { /* Storage may be disabled. */ }
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 4500);
+  try {
+    const response = await fetch('https://api.github.com/repos/ndragun92/gamedev-craft', {
+      credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error',
+      signal: controller.signal, priority: 'low'
+    });
+    if (!response.ok) return;
+    const {stargazers_count: count} = await response.json();
+    if (!valid(count)) return;
+    showCount(count);
+    localStorage.setItem(key, JSON.stringify({count, time: Date.now()}));
+  } catch { /* The star count is optional. */ }
+  finally { clearTimeout(timeout); }
+}
+window.addEventListener('load', updateStars, {once:true});
