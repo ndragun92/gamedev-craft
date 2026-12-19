@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'sha256-iU5z7k5/XCfrtbx0QspCPeA1n2JbShn/UILBzU3f40k='; connect-src 'self' https://api.github.com/repos/ndragun92/gamedev-craft; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'sha256-zh3O/zGWdVLbbFZu+DnB7fkJ/Hxbtn3C0OoWNTmcHO0='; connect-src 'self' https://api.github.com/repos/ndragun92/gamedev-craft; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GameDev Craft — Game development skills for Codex and Claude Code</title>
 <meta name="description" content="Explore open-source game development skills for Codex and Claude Code. Audit a game, plan a playable demo and improve movement, audio and performance.">
@@ -121,8 +121,9 @@ select{max-width:100%;flex:1;min-width:0;color:var(--ink);font-size:16px}
 .picker select,.picker select::picker(select){appearance:base-select}
 .picker select{display:flex;align-items:center}
 .picker select::picker-icon{display:none}
-.picker select::picker(select){margin-block:6px;max-height:min(348px,45dvh);overflow-y:auto;overscroll-behavior:contain;padding:5px;border:1px solid #354763;border-radius:10px;background:#0d1625;color:var(--ink);box-shadow:0 12px 32px #02071180;scrollbar-color:#43caa4 #0c1625;scrollbar-width:thin}
+.picker select::picker(select){margin-block:6px;max-height:min(376px,45dvh,50dvh - 38px);overflow-y:auto;overscroll-behavior:contain;padding:5px;border:1px solid #354763;border-radius:10px;background:#0d1625;color:var(--ink);box-shadow:0 12px 32px #02071180;scrollbar-color:#43caa4 #0c1625;scrollbar-width:thin}
 .picker option{min-height:42px;padding:8px 11px;border-radius:6px;font:inherit;cursor:pointer}
+.picker option+option{margin-block-start:4px}
 .picker option:hover,.picker option:focus-visible{background:#1b2b42}
 .picker option:focus-visible{outline:2px solid #ffcf75;outline-offset:-2px}
 .picker option:checked{background:#10312f;color:var(--mint)}
