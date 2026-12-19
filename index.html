@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'sha256-2Kjhgxbuv2nAmgloU9NnBRGSq/EZREuGaPURb8O332k='; connect-src 'self' https://api.github.com/repos/ndragun92/gamedev-craft; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'sha256-iU5z7k5/XCfrtbx0QspCPeA1n2JbShn/UILBzU3f40k='; connect-src 'self' https://api.github.com/repos/ndragun92/gamedev-craft; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GameDev Craft — Game development skills for Codex and Claude Code</title>
 <meta name="description" content="Explore open-source game development skills for Codex and Claude Code. Audit a game, plan a playable demo and improve movement, audio and performance.">
@@ -107,7 +107,28 @@ b{font:700 14px/26px var(--mono);background:#153633;color:var(--mint);width:26px
 .steps p{margin:10px 0 14px;overflow-wrap:anywhere}
 .agents{gap:4px}
 .agents button{min-height:44px;white-space:nowrap;font-size:15px}
+.picker{position:relative;display:flex;flex:1;min-width:0;--inset:16px}
 select{max-width:100%;flex:1;min-width:0;color:var(--ink);font-size:16px}
+@media (forced-colors:none){
+.picker select{appearance:none;padding-inline:var(--inset) calc(var(--inset) + 22px)}
+.picker::after{content:"";position:absolute;pointer-events:none;inset-inline-end:calc(var(--inset) + 1px);top:50%;transform:translateY(-50%) rotate(0deg);width:12px;height:7px;background:var(--ink);clip-path:polygon(0 20%,12% 0,50% 65%,88% 0,100% 20%,50% 100%)}
+.picker:has(select:open)::after{transform:translateY(-50%) rotate(180deg);background:var(--mint)}
+.picker select:open{border-color:var(--mint)}
+@media (prefers-reduced-motion:no-preference){
+.picker::after{transition:transform .16s ease,background-color .16s}
+}
+@supports (appearance:base-select) and selector(select::picker(select)){
+.picker select,.picker select::picker(select){appearance:base-select}
+.picker select{display:flex;align-items:center}
+.picker select::picker-icon{display:none}
+.picker select::picker(select){margin-block:6px;max-height:min(348px,45dvh);overflow-y:auto;overscroll-behavior:contain;padding:5px;border:1px solid #354763;border-radius:10px;background:#0d1625;color:var(--ink);box-shadow:0 12px 32px #02071180;scrollbar-color:#43caa4 #0c1625;scrollbar-width:thin}
+.picker option{min-height:42px;padding:8px 11px;border-radius:6px;font:inherit;cursor:pointer}
+.picker option:hover,.picker option:focus-visible{background:#1b2b42}
+.picker option:focus-visible{outline:2px solid #ffcf75;outline-offset:-2px}
+.picker option:checked{background:#10312f;color:var(--mint)}
+.picker option::checkmark{order:1;margin-inline-start:auto}
+}
+}
 .code{background:#060c17;border:1px solid #25334b;color:#e8effb;gap:8px;padding:11px 10px 11px 16px;justify-content:space-between;border-radius:8px}
 code{font:14px/1.65 var(--mono);overflow-wrap:anywhere}
 .code .square{align-self:flex-start;color:var(--mint)}
@@ -339,7 +360,7 @@ aside h3{letter-spacing:-.03em;font-size:21px}
 </div>
 <div class="steps">
 <div class="settings enhanced"><div class="agents" role="group" aria-label="Choose your agent"><button data-agent="codex" aria-pressed="true">Codex</button><button data-agent="claude" aria-pressed="false">Claude Code</button></div>
-<select id="pick" aria-label="Choose a skill to install"><option value="audit">Game audit</option><option value="director">Game director</option><option value="concept">Game concept</option><option value="movement">Movement</option><option value="encounters">Encounters</option><option value="visual-readability">Visual readability</option><option value="audio">Game audio</option><option value="frame-pacing">Frame pacing</option><option value="vertical-slice">Vertical slice</option><option value="onboarding">Onboarding</option><option value="level-design">Level design</option><option value="controls">Controls</option><option value="feedback">Player feedback</option><option value="character-animation">Character animation</option><option value="loot">Loot balance</option><option value="loading">Loading</option><option value="recovery">Recovery</option><option value="coop">Co-op</option><option value="playtesting">Playtesting</option><option value="shipping">Shipping</option><option value="all">All skills</option></select></div>
+<div class="picker"><select id="pick" aria-label="Choose a skill to install"><option value="audit">Game audit</option><option value="director">Game director</option><option value="concept">Game concept</option><option value="movement">Movement</option><option value="encounters">Encounters</option><option value="visual-readability">Visual readability</option><option value="audio">Game audio</option><option value="frame-pacing">Frame pacing</option><option value="vertical-slice">Vertical slice</option><option value="onboarding">Onboarding</option><option value="level-design">Level design</option><option value="controls">Controls</option><option value="feedback">Player feedback</option><option value="character-animation">Character animation</option><option value="loot">Loot balance</option><option value="loading">Loading</option><option value="recovery">Recovery</option><option value="coop">Co-op</option><option value="playtesting">Playtesting</option><option value="shipping">Shipping</option><option value="all">All skills</option></select></div></div>
 <h3><b>1</b> Get the files</h3>
 <p><a href="https://github.com/ndragun92/gamedev-craft/archive/refs/heads/main.zip">Download the ZIP <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-download"/></svg></a> and unpack it, or clone the repository.</p>
 <div class="code"><code>git clone https://github.com/ndragun92/gamedev-craft.git</code><button class="square enhanced" aria-label="Copy clone command"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-copy"/></svg></button></div>
