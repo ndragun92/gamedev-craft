@@ -3,12 +3,12 @@
     {
       "identifier": "urn:air:ndragun92.github.io:gamedev-craft:audit",
       "displayName": "GameDev Craft — Game audit",
-      "description": "Find gaps in your build and get a prioritized plan for what to fix first.",
+      "description": "Find the bugs and gaps in your game, with blockers first and a test for each fix.",
       "type": "application/agent-skills+md",
       "url": "https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-audit/SKILL.md",
       "representativeQueries": [
-        "Review my current game against a high production bar for its genre. What works, what is missing, and what should I fix first? Include evidence and a test for each fix. Review only.",
-        "Find gaps in your build and get a prioritized plan for what to fix first."
+        "Review my current game against a high production bar for its genre. Check the build and the code. List every blocker first, then what works, what is missing and what to fix next. Include evidence and a test for each fix. Review only.",
+        "Find the bugs and gaps in your game, with blockers first and a test for each fix."
       ]
     },
     {
@@ -179,12 +179,12 @@
     {
       "identifier": "urn:air:ndragun92.github.io:gamedev-craft:recovery",
       "displayName": "GameDev Craft — Recovery",
-      "description": "Protect progress when a retry, cinematic skip or scene change fails.",
+      "description": "Protect progress when a player retries, pauses, skips a cutscene or loads a damaged save.",
       "type": "application/agent-skills+md",
       "url": "https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-recovery/SKILL.md",
       "representativeQueries": [
-        "Review my checkpoint and skip paths. Identify where control can stay locked or progress can be awarded twice. Give a test for every exit.",
-        "Protect progress when a retry, cinematic skip or scene change fails."
+        "Review my checkpoints, retry flow, pause, saves and cinematic skips. Identify where control can stay locked, timers can run while paused, or progress can be lost or awarded twice. Give a test for each case.",
+        "Protect progress when a player retries, pauses, skips a cutscene or loads a damaged save."
       ]
     },
     {
