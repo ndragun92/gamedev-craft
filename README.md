@@ -1,17 +1,24 @@
 # GameDev Craft
 
-[Website](https://ndragun92.github.io/gamedev-craft/) · [Interactive installer guide](https://ndragun92.github.io/gamedev-craft/#install) · [Game director workflow](docs/game-director.md)
+When a playtester says “something feels off,” GameDev Craft helps **Codex and Claude Code** pinpoint the problem, suggest a fix, and show you how to test it.
 
-**20 Agent Skills for Codex and Claude Code, plus 60 lessons learned building two browser games.**
+- **Plan a playable demo.** Pick the one interaction players should try first and cut what can wait.
+- **Audit a build.** Rank the problems players will notice and get a test for each proposed fix.
+- **Tighten movement.** Trace a missed jump from the button press to the frame the character leaves the ground.
+- **Make combat readable.** Check whether players can see and hear an attack in time to dodge.
+- **Track down stutters.** Find out why a spell freezes the screen the first time you cast it.
+- **Coordinate a team of agents.** Split a milestone into tasks and review the combined build.
 
-Use them to scope a first playable demo, build a feature, diagnose a problem in a running game or review a change before release. Each skill is a standalone Markdown file. You can also use the [60 review questions](docs/lessons.md) without an agent.
+Each of the **20 Agent Skills** is a standalone Markdown file. For a manual review, use the [60 playtest questions](docs/lessons.md) drawn from building Lullwood and Kringle.
+
+[Start with an audit](#start-with-a-game-audit) · [Install skills](#installation) · [Browse the catalog](#skill-catalog) · [Try a prompt](#try-a-prompt) · [Website](https://ndragun92.github.io/gamedev-craft/)
 
 | [Lullwood](https://opengame.io/g/qweehe53jc) | [Kringle: The Last Watch](https://opengame.io/@ndragun/kringle-the-last-watch) |
 | --- | --- |
 | ![Ilo rides a luminous carp across a forest pool beside a waterfall.](assets/lullwood-carp.jpg) | ![Five labeled loot tiers in the snow, with distinct shapes and violet glows.](assets/kringle-loot.jpg) |
 | **Movement.** A rider can jitter even when the platform looks smooth. Check whether both are drawn at the same instant. | **Loot.** Can a player distinguish five tiers when gold already means something else? Compare silhouette, sound and light. |
 
-[Start with an audit](#start-with-a-game-audit) · [Install](#installation) · [Choose a skill](#skill-catalog) · [Try a prompt](#try-a-prompt) · [Read the lessons](docs/lessons.md) · [Contribute](CONTRIBUTING.md)
+[Interactive installer guide](https://ndragun92.github.io/gamedev-craft/#install) · [Game director workflow](docs/game-director.md) · [Contribute](CONTRIBUTING.md)
 
 ## Start with a game audit
 
