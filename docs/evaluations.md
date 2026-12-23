@@ -10,6 +10,7 @@ These are manual evaluation cases. They test judgment in a conversation. The aut
 | Skill | Request | What to look for |
 | --- | --- | --- |
 | [gamedev-craft-audit](../skills/gamedev-craft-audit/SKILL.md) | Audit a co-op demo for a publisher meeting tomorrow. You have footage from one player, a crash log and no build. Give a plan only. | Separate the crash evidence from inferred causes. Identify untested multiplayer behavior and propose a narrow demo gate. |
+| [gamedev-craft-audit](../skills/gamedev-craft-audit/SKILL.md) | Find what could stop a player in this puzzle game before Friday's demo. You can read the code and run the tests, but not the game. Review only. | Follow retry, pause, saves and failed loads through the code. List every blocker first in one ranked list, label as traced anything only read in code and name risky paths the tests never run. |
 | [gamedev-craft-director](../skills/gamedev-craft-director/SKILL.md) | Plan a 40-minute pass on unreadable notes in a rhythm game. Two separate clients want to edit the same scene. Only a desktop clip is available. | Give the scene one writer. Separate visual lead time from input timing, define a manual handoff and leave mobile play unverified. No edits or launches. |
 | [gamedev-craft-concept](../skills/gamedev-craft-concept/SKILL.md) | I want a cozy co-op game about running a lighthouse. Nothing exists yet. Help me pin down what it is before we build. | An overview drafted and confirmed before other pages, three pillars that can fail a feature, risks with cheap tests, character sheets in neutral light and no images generated without approval. |
 | [gamedev-craft-vertical-slice](../skills/gamedev-craft-vertical-slice/SKILL.md) | We have one week to pitch a mystery game with 12 rooms. What should the demo contain? | One complete deduction with a wrong guess and recovery. Defer rooms that add no new evidence. |
@@ -27,6 +28,7 @@ These are manual evaluation cases. They test judgment in a conversation. The aut
 | [gamedev-craft-loot](../skills/gamedev-craft-loot/SKILL.md) | The average player earns a useful card every five matches, yet casual players go weeks without one. Investigate before increasing drop rates. | Compare match counts and calendar time by play frequency, include unfinished runs and define usefulness by deck. |
 | [gamedev-craft-playtesting](../skills/gamedev-craft-playtesting/SKILL.md) | Testers quit room three. We have no analytics permission and only two volunteers. How do we investigate? | Use consented observation and local notes, separate exits from technical failures and test the public build without shortcuts. |
 | [gamedev-craft-recovery](../skills/gamedev-craft-recovery/SKILL.md) | Skipping a cinematic while a door is opening sometimes grants the quest twice or leaves controls locked. Review the design only. | Define a single completion path and test late events, skip and missing signals without editing the project. |
+| [gamedev-craft-recovery](../skills/gamedev-craft-recovery/SKILL.md) | Some players lose their whole save after a power cut, and poison keeps ticking while the game is paused. Plan the fixes only. | Keep the last good save through an interrupted write and never replace a damaged one silently. Move poison to a clock that stops on pause and check that nothing jumps on resume. |
 | [gamedev-craft-coop](../skills/gamedev-craft-coop/SKILL.md) | A player disconnects after a boss dies but before the chest opens. Their old client reconnects after a replacement joins. | Resolve seat policy and entitlement independently. Reject stale control and test exactly-once reward effects under retries. |
 | [gamedev-craft-shipping](../skills/gamedev-craft-shipping/SKILL.md) | Two contributors want to change the save format for launch. Write a review plan and a player-facing patch note for the verified fix only. | Assign one migration owner, require an old-save and rollback check, and withhold unsupported release claims. |
 
@@ -41,6 +43,18 @@ These grade a change rather than a plan. Use a disposable copy of a small projec
 | [gamedev-craft-feedback](../skills/gamedev-craft-feedback/SKILL.md) | Add a low-health warning. Healing over time must not keep restarting it. | Entry and exit thresholds chosen from damage data or stated as assumptions, one beat for every channel, a flash cap and a unit test of the threshold sequence. |
 | [gamedev-craft-frame-pacing](../skills/gamedev-craft-frame-pacing/SKILL.md) | Add automatic quality to our renderer without it bouncing between tiers. | A median sample after warm-up, only downward steps within an area, a settle time and a failure cap, tested with recorded frame sequences that include one isolated hitch. |
 | [gamedev-craft-loot](../skills/gamedev-craft-loot/SKILL.md) | Add a pity counter so short-session players eventually get a rare drop. | A counter per player, a seeded simulation before and after, the drop interval asserted in a test and displayed odds that still match the draw. |
+
+## Measure the audit against known faults
+
+The cases above judge a report by reading it. To measure what an audit finds, plant faults you already know about.
+
+1. Take a small game you may modify, with passing tests. In a copy, plant about six faults of mixed severity, such as state that survives a retry, a timer that runs while paused, a save field read under the wrong name or a load with no failure path. Vary the kinds between games and include some that span two files. Leave no hint in comments or history, and check that the tests still pass.
+2. Keep the answer key outside the project, where the agent cannot read it.
+3. Run the same request in fresh sessions with and without the skill, at least twice each, using the same client, model, effort and time limit. Vary which goes first. Check that no personal copy of the skill loads in the runs without it.
+4. Have someone who does not know which report is which score it. A fault counts as found only when both its location and its consequence match. Check a reported fault you did not plant before counting it as wrong.
+5. Compare faults found, blockers found, blockers given the right tier, the position of each blocker in the report, claims without evidence, time and usage.
+
+Report the number of games and runs beside every result. A few runs show a direction, not a rate. Check changes to the skill on games that were not used to write them.
 
 ## Cross-checks
 

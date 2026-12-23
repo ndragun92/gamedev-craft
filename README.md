@@ -3,7 +3,7 @@
 When a playtester says “something feels off,” GameDev Craft helps **Codex and Claude Code** pinpoint the problem, suggest a fix, and show you how to test it.
 
 - **Plan a playable demo.** Pick the one interaction players should try first and cut what can wait.
-- **Audit a build.** Rank the problems players will notice and get a test for each proposed fix.
+- **Audit a build.** Look for the bugs and rough edges players will hit, with blockers first and a test for each proposed fix.
 - **Tighten movement.** Trace a missed jump from the button press to the frame the character leaves the ground.
 - **Make combat readable.** Check whether players can see and hear an attack in time to dodge.
 - **Track down stutters.** Find out why a spell freezes the screen the first time you cast it.
@@ -43,7 +43,7 @@ the gaps between this build and a polished release. Separate what
 you tested from what you inferred. Leave the project unchanged.
 ```
 
-The audit follows a player's journey through the build, ranks blockers and improvements, and ends with a concrete next task. It can also review a design, code or footage when the game cannot run. See a [sample report](docs/example-audit.md) for the evidence and level of detail to expect.
+The audit follows a player's journey through the build, reads any available code for faults such as state that survives a retry, lists blockers ahead of improvements and ends with a concrete next task. It can also review a design, code or footage when the game cannot run. Running the game gives stronger evidence than reading it. See a [sample report](docs/example-audit.md) for the evidence and level of detail to expect.
 
 ## Direct a team
 
@@ -113,7 +113,7 @@ For a whole-game review, use [gamedev-craft-audit](skills/gamedev-craft-audit/SK
 | [gamedev-craft-vertical-slice](skills/gamedev-craft-vertical-slice/SKILL.md) | Decide what a prototype must prove, what to cut and why a player might return. |
 | [gamedev-craft-loading](skills/gamedev-craft-loading/SKILL.md) | Budget startup, or find the work behind a black screen or a stalled progress bar. |
 | [gamedev-craft-onboarding](skills/gamedev-craft-onboarding/SKILL.md) | Teach a decision, recognize repeated failure and retire a stale hint. |
-| [gamedev-craft-recovery](skills/gamedev-craft-recovery/SKILL.md) | Shorten retries and make skips, checkpoints and scripted waits reliable. |
+| [gamedev-craft-recovery](skills/gamedev-craft-recovery/SKILL.md) | Shorten retries and make pausing, saves, skips, checkpoints and scripted waits reliable. |
 
 ### Build the playable world
 
