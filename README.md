@@ -11,12 +11,14 @@ When a playtester says “something feels off,” GameDev Craft helps **Codex an
 
 Each of the **20 Agent Skills** is a standalone Markdown file. For a manual review, use the [60 playtest questions](docs/lessons.md) drawn from building Lullwood and Kringle.
 
-[Start with an audit](#start-with-a-game-audit) · [Install skills](#installation) · [Browse the catalog](#skill-catalog) · [Try a prompt](#try-a-prompt) · [Website](https://ndragun92.github.io/gamedev-craft/)
+[Start with an audit](#start-with-a-game-audit) · [Install skills](#installation) · [Browse the catalog](#skill-catalog) · [Try a prompt](#try-a-prompt) · [Website](https://ndragun92.github.io/gamedev-craft/) · [Games](https://games.nemanjadragun.com/)
 
 | [Lullwood](https://opengame.io/g/qweehe53jc) | [Kringle: The Last Watch](https://opengame.io/@ndragun/kringle-the-last-watch) |
 | --- | --- |
 | ![Ilo rides a luminous carp across a forest pool beside a waterfall.](assets/lullwood-carp.jpg) | ![Five labeled loot tiers in the snow, with distinct shapes and violet glows.](assets/kringle-loot.jpg) |
 | **Movement.** A rider can jitter even when the platform looks smooth. Check whether both are drawn at the same instant. | **Loot.** Can a player distinguish five tiers when gold already means something else? Compare silhouette, sound and light. |
+
+The skills grew out of building these two games. I then used them to make [Monolith: The Eternal Duel](https://games.nemanjadragun.com/games/monolith/) and [Name in the Sand](https://games.nemanjadragun.com/games/gladiator/). I also built my own game studio tool from the skills and used it to make [FRACTUREBORN](https://games.nemanjadragun.com/games/fractureborn/) and [SPLITSHIFT](https://games.nemanjadragun.com/games/splitshift/). [Play all my games](https://games.nemanjadragun.com/).
 
 [Interactive installer guide](https://ndragun92.github.io/gamedev-craft/#install) · [Game director workflow](docs/game-director.md) · [Contribute](CONTRIBUTING.md)
 
