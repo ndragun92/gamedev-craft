@@ -1,6 +1,6 @@
 ---
 name: gamedev-craft-playtesting
-description: "Build debug tools, jump-to-state starts and safe feedback reports, set up reproducible playtests or analyze area-level drop-off for a game build."
+description: "Build debug tools, jump-to-state starts and safe feedback reports, set up reproducible playtests, test routes with imprecise simulated input, get a newcomer's reading of the game or analyze area-level drop-off for a game build."
 ---
 
 # Turn a playtest observation into a reproducible case
@@ -28,6 +28,13 @@ When asked to implement, make the smallest change that works and add these deter
 - Gate development controls at build and authority boundaries. Verify the production artifact ignores development entry flags and test grants. Keep intentionally public seed sharing or accessibility settings intact.
 - Offer an opt-in preview and copy action for concise notes. Include a bounded sequence of relevant state transitions, expected outcome and space for the tester's words. Exclude account IDs, chat, credentials, raw input streams and personal paths. Keep reports local unless the user has authorized collection.
 - Where approved data exists, use a denominator of players who reached the area with a comparable observation window. Check alternate routes, retries and build differences. Treat censored sessions as unknown. Without data, use a short observed session and clearly state sample size.
+
+## Test before players arrive
+
+These two checks find problems early. Neither replaces a person playing. In one game a review that used both said nobody would get stuck for good, and the owner then got stuck in many places.
+
+- **Imprecise hands.** Where success depends on timing and the rules can run without drawing, script each way through a challenge, then replay it with many seeded players whose presses, releases and turns land up to 50, 100 and 150 ms early or late. Record success at the first try and within three tries, what a failure costs and where it happens. One platformer aimed for about 70% at the first try and nearly always within three at 100 ms on its required path, and allowed optional routes to be harder. A script that never misses proves only that a way exists, and this check does not measure how people react to a surprise. Set targets that fit your audience.
+- **A simulated newcomer.** Give an agent with no project context a few captures in play order, under names that reveal nothing. Ask what it sees, what it would do next, how sure it is and why the last thing happened. Change one thing, then ask again in a fresh session. If you cannot start one, hand over the captures and questions rather than answering them yourself. Use the answers to find misleading cues and compare versions, not to estimate how many players succeed. Still pictures hide timing, feel and the experience of being lost. Label the result as simulated and have a person play before calling the game clear.
 
 ## Recheck
 

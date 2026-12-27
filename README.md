@@ -132,18 +132,18 @@ For a whole-game review, use [gamedev-craft-audit](skills/gamedev-craft-audit/SK
 
 | Skill | When to use it |
 | --- | --- |
-| [gamedev-craft-audio](skills/gamedev-craft-audio/SKILL.md) | Compare mixes, align signals and keep credits accurate. |
+| [gamedev-craft-audio](skills/gamedev-craft-audio/SKILL.md) | Compare mixes, align signals, write captions and keep credits accurate. |
 | [gamedev-craft-character-animation](skills/gamedev-craft-character-animation/SKILL.md) | Match gait, contact and sound, or simplify an unreadable pose. |
 | [gamedev-craft-feedback](skills/gamedev-craft-feedback/SKILL.md) | Tune hit feedback, resource alarms and reduced-motion alternatives. |
-| [gamedev-craft-visual-readability](skills/gamedev-craft-visual-readability/SKILL.md) | Compare lighting, HUD treatments and effects at play scale. |
+| [gamedev-craft-visual-readability](skills/gamedev-craft-visual-readability/SKILL.md) | Compare lighting, HUD treatments and effects at play scale, and add access options. |
 
 ### Measure and ship
 
 | Skill | When to use it |
 | --- | --- |
 | [gamedev-craft-frame-pacing](skills/gamedev-craft-frame-pacing/SKILL.md) | Build adaptive quality and warm-up, or investigate long frames and first-use stalls. |
-| [gamedev-craft-playtesting](skills/gamedev-craft-playtesting/SKILL.md) | Build debug tools and jump-to-state starts, reproduce feedback and interpret drop-off. |
-| [gamedev-craft-shipping](skills/gamedev-craft-shipping/SKILL.md) | Define ownership, review a release and write player-facing notes. |
+| [gamedev-craft-playtesting](skills/gamedev-craft-playtesting/SKILL.md) | Build debug tools and jump-to-state starts, test routes with imprecise input, reproduce feedback and interpret drop-off. |
+| [gamedev-craft-shipping](skills/gamedev-craft-shipping/SKILL.md) | Define ownership, review a release, prepare a trailer and store text, and write player-facing notes. |
 
 ## Worked example
 

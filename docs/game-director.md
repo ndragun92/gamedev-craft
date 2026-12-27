@@ -14,6 +14,8 @@ If you use both providers, try this division of work. The model choices are reco
 
 Use medium effort for a bounded task with a clear test. Try high when a change crosses systems or the evidence conflicts. Model availability and effort controls vary by client. Check [OpenAI's Astra model page](https://developers.openai.com/api/docs/models/gpt-6.3-astra) and [Anthropic's effort guide](https://platform.claude.com/docs/en/build-with-claude/effort). Blender, image generation, capture and game control each require a tool the selected agent can actually use. On one machine, queue GPU jobs such as renders and generation and run them one at a time; parallel GPU jobs run slower or crash.
 
+For an asset players will see often, consider giving the same brief to both families and letting the owner pick from unlabelled results. The author of this collection compared 36 matched pairs of game art in December 2026, with both models at high effort. GPT-6.3 Astra scored about 1 point higher than Claude Opus 5.6 on a 10-point scale, 0.6 by the Opus judge and 1.4 by the Astra judge. Opus cost less than half as much per result, led on one of nine tasks and made or shared the best single result on two others. The two models did the scoring, without knowing who made what. The same work done twice differed by 0.6 points on average, so treat a small gap as a tie. The comparison shows a direction for those tasks, not a ranking for yours.
+
 ## Set up the workflow
 
 1. [Install the director skill](../README.md) for the client that will lead. Other skills are optional. If you also want to invoke the director in a second client, install it there too.
@@ -23,6 +25,8 @@ Use medium effort for a bounded task with a clear test. Try high when a change c
 5. **With one agent**, work through the roles in sequence. Keep the original acceptance test visible for the final review. Report any checks that need another device or another person.
 
 Share only material approved for the selected tools. Crop unrelated windows out of captures and use disposable saves. Stop when the agreed milestone or budget is reached.
+
+To let agents work while you are away, agree first on a time or usage limit, what may change and which decisions they may take. Ask for one backlog in the project, a tested stopping point before the limit and a list of decisions for you to confirm. Play the result yourself before you call it done.
 
 ## Start a session
 

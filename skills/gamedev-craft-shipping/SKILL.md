@@ -1,6 +1,6 @@
 ---
 name: gamedev-craft-shipping
-description: "Plan scoped game production work, asset records, build checks, independent feature review, decision records and player-facing release notes. Use when preparing a milestone or handing a feature across contributors."
+description: "Plan scoped game production work, asset records, build checks, independent feature review, decision records, player-facing release notes, trailers, share images and store text. Use when preparing a milestone or launch, or handing a feature across contributors."
 ---
 
 # Ship a change players can verify
@@ -17,6 +17,7 @@ The starting points below come from released games. Treat each number as a defau
 - **Asset records.** Keep a record beside each asset with source, license, tool, model or seed where relevant, parents, who picked it and a hash. Generate the asset table and credits from those records and edit only the records. Strip development-only records from the build.
 - **Decision records.** Besides the fields under Coordinate ownership, note who decided, the evidence and the sources read.
 - **Routine checks.** Type check where the language allows, and build. Check the interface at a small, a common and a large screen size. Run the tests for touched files while working and the whole suite before a commit. Arrange one fresh review per implementation rather than per step.
+- **Launch material.** Capture real play from the build that ships, with debug tools off, and open the trailer with play rather than a logo. Make it readable without sound. Prepare a share image that still reads as a thumbnail and store text that promises only what the build does. Check size, length, format and any disclosure of AI-made content against each platform's current rules, and confirm the rights to all music, fonts and art. Keep sources and the capture script so the material can be made again after an update. Let the owner publish it.
 
 When asked to implement, make the smallest change that works and add these deterministic cases as automated tests if the project has a test runner: every referenced asset ships, every event and achievement matches the platform's list, if it has one, and every data row has a rule behind it. Then run the checks in the last section and return the change with its evidence.
 

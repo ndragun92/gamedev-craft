@@ -42,7 +42,8 @@ class Collection(unittest.TestCase):
                 self.assertNotRegex(raw, r"[\x00-\x08\x0b-\x1f\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]")
                 self.assertNotRegex(raw, r"(?i)(?:\b[a-z]:[\\/]|/Users/|/home/|file://|<!--|<script|\[TODO:)")
                 # Skills stay general. Only the docs name the games the lessons came from.
-                self.assertNotRegex(raw, r"(?i)lullwood|kringle|\bilo\b")
+                # "Monolith" is left out because it is also an ordinary word.
+                self.assertNotRegex(raw, r"(?i)lullwood|kringle|\bilo\b|fractureborn|splitshift|name in the sand|eternal duel|apophek|world eater")
                 if name in GENERALISTS:
                     self.assertNotIn("\n## Build it\n", body)
                 else:
