@@ -58,23 +58,23 @@
     {
       "identifier": "urn:air:ndragun92.github.io:gamedev-craft:visual-readability",
       "displayName": "GameDev Craft — Visual readability",
-      "description": "Check lighting, effects and HUD legibility at the scale players actually see.",
+      "description": "Check lighting, effects, HUD legibility and accessibility options at the scale players actually see.",
       "type": "application/agent-skills+md",
       "url": "https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-visual-readability/SKILL.md",
       "representativeQueries": [
         "Check whether players can distinguish hazards and safe edges under the brightest effects. Compare two low-cost changes without altering the art direction.",
-        "Check lighting, effects and HUD legibility at the scale players actually see."
+        "Check lighting, effects, HUD legibility and accessibility options at the scale players actually see."
       ]
     },
     {
       "identifier": "urn:air:ndragun92.github.io:gamedev-craft:audio",
       "displayName": "GameDev Craft — Game audio",
-      "description": "Balance the mix and make important cues recognizable in a busy scene.",
+      "description": "Balance the mix, make important cues recognizable in a busy scene and write captions.",
       "type": "application/agent-skills+md",
       "url": "https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-audio/SKILL.md",
       "representativeQueries": [
         "Review my mix for signals players could miss. Check competing sounds and name an alternative visual cue for each essential warning.",
-        "Balance the mix and make important cues recognizable in a busy scene."
+        "Balance the mix, make important cues recognizable in a busy scene and write captions."
       ]
     },
     {
@@ -102,12 +102,12 @@
     {
       "identifier": "urn:air:ndragun92.github.io:gamedev-craft:onboarding",
       "displayName": "GameDev Craft — Onboarding",
-      "description": "Teach a mechanic through play and help stuck players without spoiling discovery.",
+      "description": "Teach a mechanic through play, keep the current goal clear and help stuck players without spoiling discovery.",
       "type": "application/agent-skills+md",
       "url": "https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-onboarding/SKILL.md",
       "representativeQueries": [
         "Review my opening and decide what players can learn through play. Suggest a cue that appears after failed attempts without interrupting exploration.",
-        "Teach a mechanic through play and help stuck players without spoiling discovery."
+        "Teach a mechanic through play, keep the current goal clear and help stuck players without spoiling discovery."
       ]
     },
     {
@@ -124,12 +124,12 @@
     {
       "identifier": "urn:air:ndragun92.github.io:gamedev-craft:controls",
       "displayName": "GameDev Craft — Controls",
-      "description": "Resolve missed actions, remapping issues and platform shortcut conflicts.",
+      "description": "Resolve missed actions, remapping issues and shortcut conflicts, and add undo and press-once options.",
       "type": "application/agent-skills+md",
       "url": "https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-controls/SKILL.md",
       "representativeQueries": [
         "Trace a missed input from the device through the action map to the game state. Test simultaneous presses, a remapped binding and focus loss.",
-        "Resolve missed actions, remapping issues and platform shortcut conflicts."
+        "Resolve missed actions, remapping issues and shortcut conflicts, and add undo and press-once options."
       ]
     },
     {
@@ -168,12 +168,12 @@
     {
       "identifier": "urn:air:ndragun92.github.io:gamedev-craft:loading",
       "displayName": "GameDev Craft — Loading",
-      "description": "Measure the path to first input and give stalled loads a way to recover.",
+      "description": "Measure the path to first input, load the next area during play and recover from stalled loads.",
       "type": "application/agent-skills+md",
       "url": "https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-loading/SKILL.md",
       "representativeQueries": [
         "My loading bar sticks at 99%. Map the work behind it. Identify what can be deferred and how to recover from a failed dependency.",
-        "Measure the path to first input and give stalled loads a way to recover."
+        "Measure the path to first input, load the next area during play and recover from stalled loads."
       ]
     },
     {
@@ -201,23 +201,23 @@
     {
       "identifier": "urn:air:ndragun92.github.io:gamedev-craft:playtesting",
       "displayName": "GameDev Craft — Playtesting",
-      "description": "Turn confusing player reports into reproducible cases and useful tests.",
+      "description": "Test routes with imperfect timing and turn confusing player reports into reproducible cases.",
       "type": "application/agent-skills+md",
       "url": "https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-playtesting/SKILL.md",
       "representativeQueries": [
         "Players leave during the third room. Plan a short playtest without new telemetry and explain how to distinguish confusion from technical failure.",
-        "Turn confusing player reports into reproducible cases and useful tests."
+        "Test routes with imperfect timing and turn confusing player reports into reproducible cases."
       ]
     },
     {
       "identifier": "urn:air:ndragun92.github.io:gamedev-craft:shipping",
       "displayName": "GameDev Craft — Shipping",
-      "description": "Set release criteria, verify changes and write useful player-facing notes.",
+      "description": "Set release criteria, verify changes and prepare release notes, trailers and store text.",
       "type": "application/agent-skills+md",
       "url": "https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-shipping/SKILL.md",
       "representativeQueries": [
         "Review my release plan. Identify the riskiest compatibility check, assign ownership and draft notes only for verified changes.",
-        "Set release criteria, verify changes and write useful player-facing notes."
+        "Set release criteria, verify changes and prepare release notes, trailers and store text."
       ]
     }
   ]

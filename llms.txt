@@ -21,18 +21,18 @@ Each skill is a standalone Markdown file. The game audit helps identify prioriti
 - [Game concept](https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-concept/SKILL.md): Write the design bible and pick concept art before you build the first slice.
 - [Movement](https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-movement/SKILL.md): Smooth out jitter, fix false footholds and keep players grounded on moving surfaces.
 - [Encounters](https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-encounters/SKILL.md): Tune enemy pressure, attack warnings and openings so every loss feels fair.
-- [Visual readability](https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-visual-readability/SKILL.md): Check lighting, effects and HUD legibility at the scale players actually see.
-- [Game audio](https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-audio/SKILL.md): Balance the mix and make important cues recognizable in a busy scene.
+- [Visual readability](https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-visual-readability/SKILL.md): Check lighting, effects, HUD legibility and accessibility options at the scale players actually see.
+- [Game audio](https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-audio/SKILL.md): Balance the mix, make important cues recognizable in a busy scene and write captions.
 - [Frame pacing](https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-frame-pacing/SKILL.md): Track down slow frames, first-use hitches and unstable graphics settings.
 - [Vertical slice](https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-vertical-slice/SKILL.md): Choose the smallest playable demo that proves the core idea.
-- [Onboarding](https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-onboarding/SKILL.md): Teach a mechanic through play and help stuck players without spoiling discovery.
+- [Onboarding](https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-onboarding/SKILL.md): Teach a mechanic through play, keep the current goal clear and help stuck players without spoiling discovery.
 - [Level design](https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-level-design/SKILL.md): Make routes, landmarks and optional paths readable in any environment.
-- [Controls](https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-controls/SKILL.md): Resolve missed actions, remapping issues and platform shortcut conflicts.
+- [Controls](https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-controls/SKILL.md): Resolve missed actions, remapping issues and shortcut conflicts, and add undo and press-once options.
 - [Player feedback](https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-feedback/SKILL.md): Design clear hit reactions, steady warnings and reduced-motion options.
 - [Character animation](https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-character-animation/SKILL.md): Connect silhouettes, poses and footsteps to motion at gameplay scale.
 - [Loot balance](https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-loot/SKILL.md): Model reward droughts, useful drops and the choices different players face.
-- [Loading](https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-loading/SKILL.md): Measure the path to first input and give stalled loads a way to recover.
+- [Loading](https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-loading/SKILL.md): Measure the path to first input, load the next area during play and recover from stalled loads.
 - [Recovery](https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-recovery/SKILL.md): Protect progress when a player retries, pauses, skips a cutscene or loads a damaged save.
 - [Co-op](https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-coop/SKILL.md): Restore player identity, inventory and control after a disconnect.
-- [Playtesting](https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-playtesting/SKILL.md): Turn confusing player reports into reproducible cases and useful tests.
-- [Shipping](https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-shipping/SKILL.md): Set release criteria, verify changes and write useful player-facing notes.
+- [Playtesting](https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-playtesting/SKILL.md): Test routes with imperfect timing and turn confusing player reports into reproducible cases.
+- [Shipping](https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/skills/gamedev-craft-shipping/SKILL.md): Set release criteria, verify changes and prepare release notes, trailers and store text.
