@@ -11,6 +11,7 @@ Each skill is a standalone Markdown file. The game audit helps identify prioriti
 - [Source repository](https://github.com/ndragun92/gamedev-craft): Source files, installer and license.
 - [Game director workflow](https://github.com/ndragun92/gamedev-craft/blob/main/docs/game-director.md): Coordinate visual and nonvisual tasks.
 - [Playtest guide](https://github.com/ndragun92/gamedev-craft/blob/main/docs/lessons.md): Review all 60 questions.
+- [Games](https://games.nemanjadragun.com/): Play the games behind the skills and the ones made with them or with a studio tool built from them, including Lullwood, Kringle, Monolith, Name in the Sand, FRACTUREBORN and SPLITSHIFT.
 - [Agentic Resource Discovery manifest](https://ndragun92.github.io/gamedev-craft/ard.json): Machine-readable skill catalog.
 
 ## Skills
